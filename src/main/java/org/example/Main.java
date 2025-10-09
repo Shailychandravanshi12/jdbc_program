@@ -1,29 +1,25 @@
 package org.example;
-import java.sql.*;
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
+import org.example.dbconnect.DBConnection;
+
+import java.sql.Connection;
+import java.sql.Statement;
+
 public class Main {
     public static void main(String[] args) {
-        Connection con;
-        try{
-            //1.register driver class
-            Class.forName("com.mysql.cj.jdbc.Driver");
+        try {
 
-            //2.Create connection object
-            String path = "jdbc:mysql://localhost:3306/newdataclass";
-            String username = "root";
-            String password = "Shaily@!8962399631";
-            con = DriverManager.getConnection(path,username,password);
-
-            if(con!=null){
-                System.out.println("connection established");
-            }
-            else {
-                System.out.println("connection not maded");
-            }
+            Connection con = DBConnection.takeConnection();
+            Statement st = con.createStatement();
+            String q = "insert into person(name,location,age) values('James','Bhopal',25)";
+            st.execute(q);
             con.close();
-        } catch (Exception e) {
-            System.out.println(e);
         }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+
     }
 }
